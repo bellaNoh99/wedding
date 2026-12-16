@@ -7,7 +7,8 @@ const RSVP_HEAD = ['받은 시각', '구분', '참석 여부', '성함', '인원
 const GB_HEAD = ['id', '작성 시각', '이름', '메시지', '비밀번호(암호화)', '상태'];
 const CFG_HEAD = ['설정(JSON) - 편집 화면이 관리해요. 직접 고치지 마세요', '저장 시각'];
 
-function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+const SHEET_ID = '1IbtuLrbn3Lmk0cS19s1KqNQEGo_R2n9mm-aaJ_-Kt0U';
+function ss_() { return SpreadsheetApp.openById(SHEET_ID); }
 function sheet_(name, head) {
   let s = ss_().getSheetByName(name);
   if (!s) { s = ss_().insertSheet(name); s.appendRow(head); s.setFrozenRows(1); }
