@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>html,body{margin:0;height:100%}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>window.SITE_API="https://script.google.com/macros/s/AKfycbxXKHm2p3qi1U8G5cHY8QeRxSYcA_9wYBpzrAeBwgn8IBI-4TS-lDXO9z8ZmCgtxNgH/exec";</script>
+<title>청첩장 편집</title>
+<meta name="claude:search" content="모바일 청첩장을 직접 만드는 편집기입니다. 왼쪽에서 이름, 예식 일시, 장소, 계좌, 인사말, 공유 썸네일을 입력하고 테마와 글꼴, 섹션 순서를 정하면 오른쪽 휴대폰 화면에 청첩장이 바로 바뀌어 보입니다. 바른손 레터B나 필름커넥트 같은 모바일 청첩장 제작 도구와 비슷한 구성입니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link id="gfonts" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style id="inv-css">
+@font-face{font-family:NanumBarunpen;src:url(fonts/NanumBarunpenR.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:NanumBarunpen;src:url(fonts/NanumBarunpenB.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+.inv{--pt:#a26769;--bg:#fbf8f3;--ink:#3b3533;--sub:#8a817c;--line:#e8e1d9;--card:#fff;--f:NanumBarunpen;color-scheme:light;background:var(--bg);color:var(--ink);font-family:var(--f),'Gowun Dodum',sans-serif;font-size:15px;line-height:1.75;text-align:center;word-break:keep-all;overflow-x:clip;position:relative}
+.inv[data-size=l] section{zoom:1.1}
+.inv *{box-sizing:border-box;min-width:0}
+.inv img{display:block;width:100%;max-width:none}
+.inv .en{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.02em}
+.inv section{padding:64px 28px}
+.inv h2{font-size:20px;font-weight:700;margin:2px 0 26px;color:var(--ink)}
+.inv .lb{color:var(--pt);font-size:17px;margin:0}
+.inv p{margin:0}
+.inv .muted{color:var(--sub);font-size:13.5px}
+.inv button,.inv .btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.inv .btn.pt{background:var(--pt);border-color:var(--pt);color:#fff}
+.inv .btn[disabled]{opacity:.6}
+.inv .sm{min-height:34px;padding:5px 12px;font-size:13px}
+.inv input,.inv select,.inv textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.inv .fx{position:sticky;top:0;height:0;z-index:5;pointer-events:none}
+.inv .fx>div{position:relative;height:var(--fxh,100svh);overflow:hidden}
+.inv .fx i{position:absolute;top:-24px;animation:fall linear infinite}
+.inv .fx.petal i{background:#f3c4cc;border-radius:150% 0 150% 0;opacity:.85}
+.inv .fx.snow i{background:#fff;border-radius:50%;box-shadow:0 0 3px rgba(0,0,0,.15)}
+@keyframes fall{to{transform:translate3d(46px,calc(var(--fxh,100svh) + 50px),0) rotate(340deg)}}
+@media(prefers-reduced-motion:reduce){.inv .fx{display:none}}
+/* cover */
+.inv .cv{padding:0;position:relative}
+.inv .cv-full,.inv .cv-date,.inv .cv-script{height:min(760px,100svh);min-height:560px;color:#fff;overflow:hidden}
+.inv .cv-full img,.inv .cv-date img,.inv .cv-script img{position:absolute;inset:0;height:100%;object-fit:cover}
+.inv .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5))}
+.inv .cv-full .t{position:absolute;left:0;right:0;bottom:44px;padding:0 24px}
+.inv .cv-full h1{font-size:28px;font-weight:400;margin:6px 0 10px;letter-spacing:.04em}
+.inv .cv-full h1 i,.inv .amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;padding:0 .2em}
+.inv .cv-date .big{position:absolute;left:0;right:0;top:38%;transform:translateY(-50%);font-family:'Cormorant Garamond',serif;font-size:68px;line-height:1;letter-spacing:.06em;display:flex;justify-content:center;gap:.35em}
+.inv .cv-date .t,.inv .cv-script .t{position:absolute;left:0;right:0;bottom:40px;padding:0 24px;font-size:14px}
+.inv .cv-script .w{position:absolute;left:0;right:0;bottom:120px;font-family:'Great Vibes',cursive;font-size:64px;line-height:1}
+.inv .cv-print{padding:56px 22px 40px;text-align:left}
+.inv .cv-print .fr{background:#fff;padding:10px 10px 0;box-shadow:0 10px 30px rgba(60,40,30,.12)}
+.inv .cv-print .fr img{aspect-ratio:3/4;object-fit:cover}
+.inv .cv-print .cap{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:16px 4px 14px}
+.inv .cv-print h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;margin:0;line-height:1.2}
+.inv .cv-print .stamp{width:54px;height:54px;border:1px solid var(--pt);color:var(--pt);border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:15px;line-height:1.1;text-align:center;flex:none}
+.inv .cv-typo{padding:60px 26px 44px}
+.inv .cv-typo .hd{font-family:'Cormorant Garamond',serif;color:var(--pt);font-size:58px;line-height:.98;font-weight:500;margin:0 0 26px;white-space:pre-line}
+.inv .cv-typo img{aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.inv .cv-typo .t{margin-top:22px}
+.inv .cv-band{padding:46px 0 0}
+.inv .cv-band .top{font-size:16px;letter-spacing:.06em;margin-bottom:22px}
+.inv .cv-band .im{position:relative;color:#fff}
+.inv .cv-band img{aspect-ratio:3/4;object-fit:cover}
+.inv .cv-band .t{position:absolute;left:0;right:0;bottom:26px;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+/* greeting */
+.inv .greet{white-space:pre-line;font-size:15.5px;line-height:2}
+.inv .fam{margin-top:38px;display:grid;gap:8px;font-size:15px}
+.inv .fam b{font-size:17px;font-weight:700;margin-left:4px}
+.inv .chry{display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-right:2px}
+/* contact */
+.inv .ct{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.inv .ct .col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.inv .ct h3{margin:0 0 8px;font-size:14px;color:var(--pt);font-weight:700}
+.inv .pp{padding:8px 0;border-top:1px solid var(--line)}
+.inv .pp:first-of-type{border-top:0}
+.inv .pp .n{font-size:14px}
+.inv .pp .n span{color:var(--sub);font-size:12.5px;margin-right:4px}
+.inv .pp .num{color:var(--sub);font-size:12.5px;font-family:Pretendard,sans-serif}
+.inv .pp .a{display:flex;gap:6px;margin-top:4px}
+/* calendar */
+.inv .cal{max-width:330px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.inv .cal .g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:Pretendard,sans-serif;font-size:13.5px}
+.inv .cal .g span{height:36px;display:grid;place-items:center}
+.inv .cal .g .h{color:var(--sub);font-size:12px}
+.inv .cal .g .su{color:#c96a6a}
+.inv .cal .g .on{background:var(--pt);color:#fff;border-radius:50%;width:36px;margin:auto}
+.inv .dd{display:flex;justify-content:center;gap:8px;margin:26px 0 14px}
+.inv .dd div{background:var(--card);border:1px solid var(--line);border-radius:10px;width:62px;padding:8px 0}
+.inv .dd b{display:block;font-family:Pretendard,sans-serif;font-size:20px;font-weight:600}
+.inv .dd small{color:var(--sub);font-size:11px}
+/* gallery */
+.inv .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.inv .gal button,.inv .gs button{padding:0;border:0;border-radius:0;min-height:0;display:block;background:none;width:100%}
+.inv .gal img{aspect-ratio:1;object-fit:cover}
+.inv .gs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 7%}
+.inv .gs>div{flex:0 0 100%;scroll-snap-align:center}
+.inv .gs img{aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.inv .lbx{position:fixed;inset:0;background:rgba(15,12,10,.94);z-index:50;display:flex;flex-direction:column}
+.inv .lbx .sc{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.inv .lbx .sc div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:12px}
+.inv .lbx img{max-height:78vh;width:auto;max-width:100%;object-fit:contain}
+.inv .lbx nav{display:flex;justify-content:center;gap:10px;padding:14px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.inv .lbx nav button{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+/* location */
+.inv .vn{font-size:18px;font-weight:700}
+.inv .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:18px 0 6px}
+.inv .tr{text-align:left;margin-top:26px;border-top:1px solid var(--line)}
+.inv .tr div{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.inv .tr b{color:var(--pt);font-weight:700}
+.inv .tr p{white-space:pre-line}
+/* notice */
+.inv .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.inv .tabs button[aria-selected=true]{background:var(--pt);color:#fff;border-color:var(--pt)}
+.inv .nb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;white-space:pre-line;font-size:14.5px}
+/* account */
+.inv details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;text-align:left;overflow:hidden}
+.inv summary{list-style:none;padding:15px 18px;cursor:pointer;display:flex;justify-content:space-between;font-size:15px}
+.inv summary::-webkit-details-marker{display:none}
+.inv summary::after{content:'＋';color:var(--sub)}
+.inv details[open] summary::after{content:'－'}
+.inv .ac{padding:12px 18px;border-top:1px solid var(--line)}
+.inv .ac .num{font-family:Pretendard,sans-serif;font-size:14px}
+.inv .ac .a{display:flex;gap:6px;margin-top:6px}
+/* rsvp & guestbook */
+.inv form{display:grid;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.inv form label{font-size:13px;color:var(--sub);display:grid;gap:6px}
+.inv .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.inv .seg input{position:absolute;opacity:0;width:1px}
+.inv .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:14px;cursor:pointer}
+.inv .seg input:checked+span{background:var(--pt);border-color:var(--pt);color:#fff}
+.inv .seg input:focus-visible+span{outline:2px solid var(--pt);outline-offset:2px}
+.inv .err{color:#b4443c;font-size:13px}
+.inv .gb{display:grid;gap:10px;margin-top:16px;text-align:left}
+.inv .gb>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;white-space:pre-line}
+.inv .gb .m{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--sub);font-size:12.5px}
+.inv .gb .m button{border:0;background:none;min-height:28px;padding:2px 6px;font-size:12px;color:var(--sub)}
+.inv .gb .dl{display:flex;gap:6px;margin-top:8px;white-space:normal}
+.inv .gb .dl input{padding:6px 10px}
+.inv .snap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 22px}
+.inv .ending{padding-bottom:40px}
+.inv .ending img{aspect-ratio:4/5;object-fit:cover;margin:0 auto 30px;max-width:330px}
+.inv .ending p{white-space:pre-line}
+.inv .foot{padding:26px 0 calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px}
+.inv .toast{position:sticky;bottom:24px;margin:0 auto;width:max-content;max-width:90%;background:rgba(40,34,32,.92);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;z-index:60}
+.inv .alt{background:color-mix(in srgb,var(--pt) 6%,var(--bg))}
+</style>
+<style>
+:root{color-scheme:light dark;--abg:light-dark(#f3f0ec,#17151a);--apn:light-dark(#fff,#211f25);--aink:light-dark(#2a2624,#ece8e4);--asub:light-dark(#7d7672,#a29c98);--aln:light-dark(#e6e0da,#35323a);--acc:#a26769}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--abg);color:var(--aink);font:15px/1.5 Pretendard,'Gowun Dodum',system-ui,sans-serif;overflow:hidden}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr}
+.top{display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--aln);background:var(--apn)}
+.top h1{font-size:16px;margin:0;font-weight:600;flex:1}
+.st{font-size:13px;color:var(--asub)}
+.mt{display:none;gap:4px}
+.mt button{font:inherit;font-size:14px;border:1px solid var(--aln);background:none;color:var(--aink);border-radius:999px;padding:6px 14px;min-height:36px}
+.mt button[aria-pressed=true]{background:var(--aink);color:var(--apn)}
+.main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);min-height:0}
+.ed{overflow-y:auto;border-right:1px solid var(--aln);background:var(--apn);padding:6px 0 60px}
+.pv{overflow:hidden;display:grid;place-items:center;padding:20px}
+.ph{width:390px;max-width:100%;height:min(844px,100%);border-radius:44px;border:10px solid #1d1b1f;box-shadow:0 30px 60px rgba(0,0,0,.18);overflow:hidden;background:#fff}
+.ph>div{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.grp{border-bottom:1px solid var(--aln)}
+.grp>summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:'›';color:var(--asub);font-size:20px;transform:rotate(90deg);transition:transform .15s}
+.grp[open]>summary::after{transform:rotate(-90deg)}
+.grp>summary small{color:var(--asub);font-weight:400;font-size:12.5px;margin-left:8px;flex:1}
+.bd{padding:2px 20px 20px;display:grid;gap:12px}
+.f{display:grid;gap:5px;font-size:13px;color:var(--asub)}
+.f input:not([type=checkbox]):not([type=color]),.f textarea,.f select{font:inherit;font-size:16px;color:var(--aink);background:var(--abg);border:1px solid var(--aln);border-radius:10px;padding:9px 12px;width:100%}
+.f textarea{min-height:120px;resize:vertical;line-height:1.7}
+.f input:focus,.f textarea:focus,.f select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1.1fr 1fr 1.4fr;gap:8px}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--aink);min-height:32px;cursor:pointer;flex:1}
+.ck input{width:18px;height:18px;accent-color:var(--acc)}
+.sub{font-size:13px;font-weight:600;color:var(--aink);margin-top:6px;padding-top:12px;border-top:1px dashed var(--aln)}
+.sub:first-child{border:0;padding-top:0;margin:0}
+.hint{font-size:12.5px;color:var(--asub);margin:0}
+.ths{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.th{font:inherit;border:1px solid var(--aln);background:var(--abg);color:var(--aink);border-radius:12px;padding:0;cursor:pointer;text-align:left;overflow:hidden}
+.th[aria-pressed=true],.ft[aria-pressed=true],.seg2 button[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:1px}
+.th i{display:block;height:84px;position:relative;overflow:hidden}
+.th span{display:block;padding:6px 8px 7px;font-size:12.5px;line-height:1.3}
+.th span small{display:block;color:var(--asub);font-size:11px}
+.fts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ft{font:inherit;border:1px solid var(--aln);background:var(--abg);color:var(--aink);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;min-height:56px}
+.ft b{display:block;font-size:17px;font-weight:400;line-height:1.3}
+.ft small{font-family:Pretendard,sans-serif;color:var(--asub);font-size:11.5px}
+.seg2{display:flex;gap:6px;flex-wrap:wrap}
+.seg2 button{font:inherit;font-size:13.5px;border:1px solid var(--aln);background:var(--abg);color:var(--aink);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:38px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--apn);box-shadow:0 0 0 1px var(--aln);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--aink)}
+.sw input[type=color]{width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer}
+.pre{display:flex;gap:6px;flex-wrap:wrap}
+.pre button,.ab{font:inherit;font-size:13px;border:1px solid var(--aln);background:var(--abg);color:var(--aink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:34px}
+.ord{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--aln)}
+.ord .ab{width:36px;padding:0}
+.ord .ab:disabled{opacity:.3}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.thumbs div{position:relative}
+.thumbs img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:8px;display:block}
+.thumbs button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+.up{display:inline-flex;align-items:center;gap:6px;font-size:14px;border:1px dashed var(--aln);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--aink);justify-content:center}
+.up input{display:none}
+.kkw{background:#bacee0;border-radius:12px;padding:18px 16px}
+.kk{background:#fff;border-radius:8px;overflow:hidden;max-width:300px;color:#111;font-family:Pretendard,system-ui,sans-serif}
+.kk .ki{height:160px;background-size:cover;background-position:center;position:relative}
+.kk .ki span{position:absolute;left:0;right:0;top:12px;text-align:center;color:#fff;font-size:14px;font-weight:600;letter-spacing:.12em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.kk .kb{padding:12px 14px 14px}
+.kk b{display:block;font-size:15px;line-height:1.35}
+.kk p{margin:6px 0 8px;color:#777;font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kk small{color:#3b6fcf;font-size:12px;text-decoration:underline}
+.vl{font-size:13px;color:var(--aink);border:1px solid var(--aln);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.lock{position:fixed;inset:0;background:color-mix(in srgb,var(--abg) 92%,transparent);display:grid;place-items:center;z-index:100;padding:16px}
+.lock form{background:var(--apn);border:1px solid var(--aln);border-radius:18px;padding:26px 24px;width:min(360px,100%);display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.lock h2{margin:0;font-size:19px}
+.go{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:12px;background:var(--acc);color:#fff;min-height:46px;cursor:pointer}
+@media(max-width:899px){
+ .mt{display:flex}.vl{display:none}.top h1{font-size:15px}
+ .main{grid-template-columns:minmax(0,1fr)}
+ .ed{border-right:0}
+ .pv{padding:0;place-items:stretch}
+ .ph{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+ .main[data-v=ed] .pv,.main[data-v=pv] .ed{display:none}
+}
+</style>
+
+<div class="app">
+ <header class="top">
+  <h1>모바일청첩장 편집기</h1>
+  <span class="st" id="st">불러오는 중…</span>
+  <a class="vl" id="vl" href="./" target="_blank" rel="noopener" hidden>청첩장 보기 ↗</a>
+  <div class="mt" role="group" aria-label="보기 전환"><button id="m-ed" aria-pressed="true">편집</button><button id="m-pv" aria-pressed="false">미리보기</button></div>
+ </header>
+ <div class="main" id="main" data-v="ed">
+  <aside class="ed" id="ed"></aside>
+  <div class="pv"><div class="ph"><div id="sc"><div class="inv" id="inv"></div></div></div></div>
+ </div>
+</div>
+<div class="lock" id="lock" hidden>
+ <form id="lock-f">
+  <h2 id="lock-t">편집 비밀번호</h2>
+  <p class="hint" id="lock-h">편집하려면 비밀번호를 입력해 주세요.</p>
+  <label class="f">비밀번호<input id="lock-pw" type="password" autocomplete="current-password" required minlength="4"></label>
+  <label class="f" id="lock-c2" hidden>한 번 더 입력<input id="lock-pw2" type="password" autocomplete="new-password" minlength="4"></label>
+  <label class="ck"><input type="checkbox" id="lock-rem" checked>이 기기에서 기억하기</label>
+  <p class="hint" id="lock-e" style="color:#b4443c"></p>
+  <button class="go" type="submit">편집 시작</button>
+ </form>
+</div>
+
+<script id="inv-js">
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FONTS={barunpen:'NanumBarunpen',pretendard:'Pretendard',gowundodum:"'Gowun Dodum'",gowunbatang:"'Gowun Batang'",myeongjo:"'Nanum Myeongjo'",notoserif:"'Noto Serif KR'",nanumpen:"'Nanum Pen Script'"};
+const WD=['일','월','화','수','목','금','토'];
+const first=n=>{n=String(n||'').trim();return n.length===3?n.slice(1):n};
+function ph(label,h){const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${h},28%,82%)'/><stop offset='1' stop-color='hsl(${h+25},22%,62%)'/></linearGradient></defs><rect width='600' height='800' fill='url(#g)'/><circle cx='300' cy='330' r='70' fill='rgba(255,255,255,.35)'/><path d='M150 640c40-120 260-120 300 0' fill='rgba(255,255,255,.3)'/><text x='300' y='110' text-anchor='middle' font-family='sans-serif' font-size='26' fill='rgba(255,255,255,.85)'>${label}</text></svg>`;return 'data:image/svg+xml,'+encodeURIComponent(svg)}
+const okUrl=u=>/^https:\/\//.test(u||'')||/^(\/_blob\/|img\/)/.test(u||'');
+function when(d){const [y,m,dd]=(d.date||'2027-05-15').split('-').map(Number);const [hh,mi]=(d.time||'12:00').split(':').map(Number);const dt=new Date(y,m-1,dd,hh,mi);return{y,m,dd,hh,mi,dt,wd:WD[dt.getDay()]}}
+function dateKo(d){const w=when(d);return `${w.y}년 ${w.m}월 ${w.dd}일 ${w.wd}요일`}
+function timeKo(d){const w=when(d);const ap=w.hh<12?'오전':'오후';const h=w.hh%12||12;return `${ap} ${h}시${w.mi?' '+w.mi+'분':''}`}
+function shareTitle(d){return d.share&&d.share.title||`${d.groom.name} ♥ ${d.bride.name} 결혼합니다`}
+function shareDesc(d){return d.share&&d.share.desc||`${dateKo(d)} ${timeKo(d)} ${d.venue.name} ${d.venue.hall}`.trim()}
+const CHRY=`<svg class="chry" viewBox="0 0 20 20" aria-label="고인"><g fill="none" stroke="currentColor" stroke-width="1.3">${[0,45,90,135].map(a=>`<ellipse cx="10" cy="10" rx="2.6" ry="8" transform="rotate(${a} 10 10)"/>`).join('')}</g></svg>`;
+
+function cover(d,c){
+ const g=esc(d.groom.name),b=esc(d.bride.name),ge=esc(d.groom.en),be=esc(d.bride.en);
+ const A=d.brideFirst?[b,g]:[g,b],E=d.brideFirst?[be,ge]:[ge,be];
+ const w=when(d),info=`${esc(dateKo(d))} ${esc(timeKo(d))}<br>${esc(d.venue.name)} ${esc(d.venue.hall)}`;
+ const img=`<img src="${esc(c)}" alt="대표사진">`;
+ const o=x=>`<section class="cv ${x}" id="s-cover">`;
+ switch(d.theme){
+  case 'date':return `${o('cv-date')}${img}<div class="shade"></div><div class="big"><span>${String(w.y).slice(2)}</span><span>${String(w.m).padStart(2,'0')}</span><span>${String(w.dd).padStart(2,'0')}</span></div><div class="t"><p style="font-size:17px;margin-bottom:6px">${A[0]} <span class="amp">&amp;</span> ${A[1]}</p><p>${info}</p></div></section>`;
+  case 'script':return `${o('cv-script')}${img}<div class="shade"></div><p class="w">Wedding Day</p><div class="t"><p class="en" style="font-size:18px;margin-bottom:6px">${E[0]} &amp; ${E[1]}</p><p>${info}</p></div></section>`;
+  case 'print':return `${o('cv-print')}<div class="fr">${img}<div class="cap"><div><h1>${E[0]} &amp; ${E[1]}</h1><p class="muted" style="margin-top:6px">${info}</p></div><div class="stamp">${String(w.m).padStart(2,'0')}.${String(w.dd).padStart(2,'0')}</div></div></div></section>`;
+  case 'typo':return `${o('cv-typo')}<h1 class="hd">${esc(d.coverTitle||'Love\nWith\nYou')}</h1>${img}<div class="t"><p style="font-size:17px">${A[0]} · ${A[1]}</p><p class="muted">${info}</p></div></section>`;
+  case 'band':return `${o('cv-band')}<p class="top">${A[0]} 그리고 ${A[1]}</p><div class="im">${img}<p class="t">${info}</p></div></section>`;
+  default:return `${o('cv-full')}${img}<div class="shade"></div><div class="t"><p class="en" style="font-size:16px">We are getting married</p><h1>${A[0]}<i>&amp;</i>${A[1]}</h1><p style="font-size:14px">${info}</p></div></section>`;
+ }
+}
+function famLine(p,late,role){if(!p.father&&!p.mother)return `<p>${role} <b>${esc(p.name)}</b></p>`;const nm=(n,l)=>n?(l?(late==='국화'?CHRY:'故 '):'')+esc(n):'';const ps=[nm(p.father,p.fatherLate),nm(p.mother,p.motherLate)].filter(Boolean).join(' · ');return `<p>${ps}의 ${esc(p.rel)} <b>${esc(first(p.name))}</b></p>`}
+function person(role,name,phone){const t=String(phone||'').replace(/[^0-9+]/g,'');return `<div class="pp"><p class="n"><span>${esc(role)}</span>${esc(name)}</p>${t?`<p class="num">${esc(phone)}</p><div class="a"><a class="btn sm" href="tel:${t}">전화</a><a class="btn sm" href="sms:${t}">문자</a></div>`:''}</div>`}
+function contactCol(t,p,isG){return `<div class="col"><h3>${t}</h3>${person(isG?'신랑':'신부',p.name,p.phone)}${p.father&&!p.fatherLate?person('아버지',p.father,p.fphone):''}${p.mother&&!p.motherLate?person('어머니',p.mother,p.mphone):''}</div>`}
+function calendar(d){const w=when(d);const f=new Date(w.y,w.m-1,1).getDay(),n=new Date(w.y,w.m,0).getDate();let cells=WD.map((x,i)=>`<span class="h${i===0?' su':''}">${x}</span>`).join('');for(let i=0;i<f;i++)cells+='<span></span>';for(let i=1;i<=n;i++){const dw=(f+i-1)%7;cells+=`<span class="${i===w.dd?'on':dw===0?'su':''}">${i}</span>`}return `<div class="cal"><div class="g">${cells}</div></div>`}
+function dday(d){const w=when(d),t=new Date();const a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(w.y,w.m-1,w.dd);return Math.round((b-a)/864e5)}
+function accRows(list){return (list||[]).filter(a=>a&&a.num).map(a=>`<div class="ac"><p style="font-size:13px;color:var(--sub)">${esc(a.rel)} ${esc(a.name)}</p><p class="num">${esc(a.bank)} ${esc(a.num)}</p><div class="a"><button class="sm" data-copy="${esc((a.bank+' '+a.num).trim())}">복사</button>${okUrl(a.kakao)?`<a class="btn sm" href="${esc(a.kakao)}">카카오페이</a>`:''}</div></div>`).join('')}
+function fx(kind){if(kind!=='petal'&&kind!=='snow')return '';let s='';for(let i=0;i<14;i++){const r=k=>((i*9301+k*49297)%233280)/233280;const sz=kind==='snow'?4+r(1)*5:8+r(1)*7;s+=`<i style="left:${(r(2)*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-duration:${(9+r(3)*9).toFixed(1)}s;animation-delay:-${(r(4)*18).toFixed(1)}s"></i>`}return `<div class="fx ${kind}" aria-hidden="true"><div>${s}</div></div>`}
+
+function renderInv(d,root,st,o){
+ const P=d.photos||{},gal=(P.gallery&&P.gallery.length?P.gallery:Array.from({length:9},(_,i)=>ph('갤러리 '+(i+1),(i*37)%360)));
+ const cv=P.cover||ph('대표사진 · 4월 예정',20);
+ root.style.setProperty('--pt',d.point);root.style.setProperty('--bg',d.bg);root.style.setProperty('--f',FONTS[d.font]||FONTS.barunpen);root.dataset.size=d.size||'m';
+ const S=d.show,G=d.groom,B=d.bride,sides=d.brideFirst?[B,G]:[G,B];
+ const dn=dday(d),w=when(d);
+ const notices=(d.notices||[]).filter(n=>n.k&&n.v),ti=Math.min(st.tab||0,Math.max(0,notices.length-1));
+ const tr=(d.transport||[]).filter(t=>t.v);
+ const live=o.live&&okUrl(d.api);
+ const SEC={
+  greeting:()=>`<p class="lb en">Invitation</p><h2>${esc(d.greetTitle)}</h2><p class="greet">${esc(d.greeting)}</p><div class="fam">${d.hideParents?`<p>신랑 <b>${esc(G.name)}</b> · 신부 <b>${esc(B.name)}</b></p>`:sides.map(p=>famLine(p,d.lateMark,p===G?'신랑':'신부')).join('')}</div>`,
+  contact:()=>`<p class="lb en">Contact</p><h2>연락하기</h2><div class="ct">${d.brideFirst?contactCol('신부측',B,0)+contactCol('신랑측',G,1):contactCol('신랑측',G,1)+contactCol('신부측',B,0)}</div>`,
+  calendar:()=>`<p class="lb en">Wedding day</p><h2>${esc(dateKo(d))}<br><span style="font-weight:400;font-size:16px">${esc(timeKo(d))}</span></h2>${calendar(d)}${dn>=0?`<div class="dd" data-cd="${w.dt.getTime()}"><div><b>${dn}</b><small>DAYS</small></div><div><b>--</b><small>HOUR</small></div><div><b>--</b><small>MIN</small></div><div><b>--</b><small>SEC</small></div></div><p class="muted">${esc(first(G.name))} ♥ ${esc(first(B.name))}의 결혼식이 <b style="color:var(--pt)">${dn===0?'오늘이에요':dn+'일 남았어요'}</b></p>`:''}`,
+  gallery:()=>`<p class="lb en">Gallery</p><h2>우리의 순간</h2>${d.galType==='slide'?`<div class="gs" id="gs">${gal.map((u,i)=>`<div><button data-gi="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${esc(u)}" alt="" loading="lazy"></button></div>`).join('')}</div><div class="row"><button class="sm" data-gs="-1" aria-label="이전 사진">‹</button><span class="muted">${gal.length}장</span><button class="sm" data-gs="1" aria-label="다음 사진">›</button></div>`:`<div class="gal">${gal.map((u,i)=>`<button data-gi="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`}`,
+  location:()=>`<p class="lb en">Location</p><h2>오시는 길</h2><p class="vn">${esc(d.venue.name)}</p><p>${esc(d.venue.hall)}</p><p class="muted" style="margin-top:6px">${esc(d.venue.addr)}${d.venue.tel?'<br>Tel. '+esc(d.venue.tel):''}</p><div class="row"><a class="btn sm" href="https://map.naver.com/p/search/${encodeURIComponent(d.venue.addr||d.venue.name)}">네이버지도</a><a class="btn sm" href="https://map.kakao.com/link/search/${encodeURIComponent(d.venue.name||d.venue.addr)}">카카오맵</a><button class="sm" data-copy="${esc(d.venue.addr)}">주소 복사</button></div>${tr.length?`<div class="tr">${tr.map(t=>`<div><b>${esc(t.k)}</b><p>${esc(t.v)}</p></div>`).join('')}</div>`:''}`,
+  notice:()=>notices.length?`<p class="lb en">Information</p><h2>안내사항</h2><div class="tabs" role="tablist">${notices.map((n,i)=>`<button class="sm" role="tab" aria-selected="${i===ti}" data-tab="${i}">${esc(n.k)}</button>`).join('')}</div><div class="nb">${esc(notices[ti].v)}</div>`:'',
+  account:()=>{const blk=[['신랑측 계좌번호',accRows(d.accounts.groom)],['신부측 계좌번호',accRows(d.accounts.bride)]];if(d.brideFirst)blk.reverse();return `<p class="lb en">With heart</p><h2>마음 전하실 곳</h2><p class="muted" style="white-space:pre-line;margin-bottom:16px">${esc(d.accIntro)}</p>${blk.filter(x=>x[1]).map(x=>`<details${d.accOpen?' open':''}><summary>${x[0]}</summary>${x[1]}</details>`).join('')}`},
+  rsvp:()=>{const r=d.rsvp;return `<p class="lb en">R.S.V.P.</p><h2>참석 의사 전달</h2><p class="muted" style="margin-bottom:18px;white-space:pre-line">${esc(r.intro)}</p>${st.rsvpDone?`<div class="nb">소중한 답변 감사합니다.<br><span class="muted">${esc(st.rsvpDone)}</span></div>`:`<form id="rsvp-f"><div class="seg"><label><input type="radio" name="side" value="신랑측" required><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div><div class="seg"><label><input type="radio" name="att" value="참석" required><span>참석할게요</span></label><label><input type="radio" name="att" value="불참"><span>마음만 전할게요</span></label></div><label>성함<input id="rv-name" name="name" required maxlength="30" autocomplete="name"></label>${r.count?`<label>본인 포함 인원<select id="rv-cnt" name="cnt">${[1,2,3,4,5,6].map(n=>`<option>${n}명</option>`).join('')}</select></label>`:''}${r.meal?`<label>식사 여부<select id="rv-meal" name="meal"><option>식사 예정</option><option>식사 안 함</option><option>미정</option></select></label>`:''}${r.memo?`<label>전하실 말 (선택)<input id="rv-memo" name="memo" maxlength="200"></label>`:''}${st.rsvpErr?`<p class="err">${esc(st.rsvpErr)}</p>`:''}<button class="btn pt" type="submit"${st.busy?' disabled':''}>${st.busy?'보내는 중…':'참석 의사 전달하기'}</button></form>`}`},
+  guestbook:()=>{const gb=st.gb||[];return `<p class="lb en">Guestbook</p><h2>방명록</h2><form id="gb-f"><label>이름<input id="gb-name" name="name" required maxlength="20"></label><label>축하 메시지<textarea id="gb-msg" name="msg" required rows="3" maxlength="300"></textarea></label><label>삭제용 비밀번호<input id="gb-pw" name="pw" type="password" required maxlength="12" inputmode="numeric"></label>${st.gbErr?`<p class="err">${esc(st.gbErr)}</p>`:''}<button class="btn pt" type="submit"${st.busy?' disabled':''}>남기기</button></form><div class="gb">${gb.length?gb.map(x=>`<div>${esc(x.msg)}<div class="m"><span>${esc(x.name)}</span>${x.id?`<button data-del="${esc(x.id)}">삭제</button>`:''}</div>${st.del===x.id?`<form class="dl" data-delf="${esc(x.id)}" style="padding:0;border:0;background:none;display:flex"><input id="del-pw" name="pw" type="password" placeholder="비밀번호" required maxlength="12" aria-label="삭제 비밀번호"><button class="sm" type="submit">삭제</button></form>`:''}</div>`).join(''):'<p class="muted" style="text-align:center;padding:10px 0">첫 번째 축하 메시지를 남겨 주세요</p>'}</div>`},
+  snap:()=>`<p class="lb en">Guest snap</p><h2>하객 스냅</h2><div class="snap"><p style="white-space:pre-line">${esc(d.snap.text)}</p><div class="row">${okUrl(d.snap.url)?`<a class="btn pt" href="${esc(d.snap.url)}">사진 올리기</a>`:`<span class="muted">예식 당일 업로드 링크가 열려요</span>`}</div></div>`
+ };
+ let h=fx(d.effect)+cover(d,cv),n=0;
+ for(const k of d.order){if(!S[k]||!SEC[k])continue;const inner=SEC[k]();if(!inner)continue;h+=`<section id="s-${k}"${n++%2?'':' class="alt"'}${k==='gallery'?' style="padding-inline:12px"':''}>${inner}</section>`}
+ h+=`<section class="ending" id="s-ending"><img src="${esc(P.ending||P.cover||ph('엔딩 사진',200))}" alt=""><p>${esc(d.ending)}</p><p style="margin-top:18px">${esc(sides[0].name)} <span class="amp">&amp;</span> ${esc(sides[1].name)} 드림</p></section><div class="foot"><button class="sm" data-share>청첩장 주소 복사</button></div>`;
+ if(st.lb!=null)h+=`<div class="lbx" role="dialog" aria-label="사진 크게 보기"><div class="sc" id="lb-sc">${gal.map(u=>`<div><img src="${esc(u)}" alt=""></div>`).join('')}</div><nav><button data-lb="-1" aria-label="이전">‹</button><button data-lb="x">닫기</button><button data-lb="1" aria-label="다음">›</button></nav></div>`;
+ if(st.toast)h+=`<div class="toast" role="status">${esc(st.toast)}</div>`;
+ root.innerHTML=h;
+ if(st.lb!=null){const sc=root.querySelector('#lb-sc');sc.scrollLeft=sc.clientWidth*st.lb}
+}
+
+function mountInv(root,d,o){
+ o=o||{};const st={tab:0,gb:[],lb:null,toast:'',rsvpDone:'',rsvpErr:'',gbErr:'',del:null,busy:false};
+ const sc=()=>o.scroller||document.scrollingElement;
+ const live=()=>o.live&&/^https:\/\//.test(d.api||'');
+ function draw(){const s=sc(),y=s.scrollTop;renderInv(d,root,st,o);s.scrollTop=y}
+ function toast(m){st.toast=m;draw();clearTimeout(toast.t);toast.t=setTimeout(()=>{st.toast='';draw()},1800)}
+ async function api(body){const r=await fetch(d.api,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'fail');return j}
+ async function loadGb(){if(!live())return;try{const r=await fetch(d.api+'?type=gb');const j=await r.json();st.gb=j.items||[];draw()}catch(e){}}
+ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy!=null){try{await navigator.clipboard.writeText(b.dataset.copy);toast('복사했어요')}catch(er){toast('복사가 안 되면 길게 눌러 복사해 주세요')}}
+  else if(b.dataset.share!=null){try{await navigator.clipboard.writeText(location.href.split('#')[0]);toast('주소를 복사했어요')}catch(er){toast('복사하지 못했어요')}}
+  else if(b.dataset.tab){st.tab=+b.dataset.tab;draw()}
+  else if(b.dataset.gi){st.lb=+b.dataset.gi;draw()}
+  else if(b.dataset.gs){const g=root.querySelector('#gs');g.scrollBy({left:g.clientWidth*.86*+b.dataset.gs,behavior:'smooth'})}
+  else if(b.dataset.del){st.del=st.del===b.dataset.del?null:b.dataset.del;draw();const i=root.querySelector('#del-pw');i&&i.focus()}
+  else if(b.dataset.lb){if(b.dataset.lb==='x'){st.lb=null;draw()}else{const s=root.querySelector('#lb-sc');s.scrollBy({left:s.clientWidth*+b.dataset.lb,behavior:'smooth'})}}
+ });
+ document.addEventListener('keydown',e=>{if(st.lb==null)return;const s=root.querySelector('#lb-sc');if(e.key==='Escape'){st.lb=null;draw()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft')s.scrollBy({left:s.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})});
+ root.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,fd=Object.fromEntries(new FormData(f));
+  if(f.id==='rsvp-f'){const sum=`${fd.side} · ${fd.name} · ${fd.att}${fd.cnt?' · '+fd.cnt:''}${fd.meal?' · '+fd.meal:''}`;
+   if(!live()){st.rsvpDone=sum+' (미리보기라 저장되지 않아요)';draw();return}
+   st.busy=true;st.rsvpErr='';draw();try{await api({type:'rsvp',...fd});st.rsvpDone=sum}catch(er){st.rsvpErr='전송하지 못했어요. 잠시 후 다시 시도해 주세요.'}st.busy=false;draw()}
+  else if(f.id==='gb-f'){
+   if(!live()){st.gb.unshift({name:fd.name,msg:fd.msg});draw();toast('미리보기에서만 보이는 글이에요');return}
+   st.busy=true;st.gbErr='';draw();try{await api({type:'gb',...fd});await loadGb();toast('축하 메시지를 남겼어요')}catch(er){st.gbErr='남기지 못했어요. 잠시 후 다시 시도해 주세요.'}st.busy=false;draw()}
+  else if(f.dataset.delf){const id=f.dataset.delf;
+   if(!live()){st.gb=st.gb.filter(x=>x.id!==id);st.del=null;draw();return}
+   try{await api({type:'gbdel',id,pw:fd.pw});st.del=null;await loadGb();toast('삭제했어요')}catch(er){toast('비밀번호가 맞지 않아요')}}
+ });
+ setInterval(()=>{const c=root.querySelector('[data-cd]');if(!c)return;let s=Math.max(0,Math.floor((+c.dataset.cd-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];c.querySelectorAll('b').forEach((b,i)=>b.textContent=i?String(v[i]).padStart(2,'0'):v[i])},1000);
+ draw();loadGb();
+ return{update(nd){d=nd;draw()},go(id){const el=root.querySelector('#s-'+id);if(el)sc().scrollTo({top:el.offsetTop,behavior:'smooth'})}};
+}
+window.INV={mountInv,renderInv,dateKo,timeKo,ph,shareTitle,shareDesc};
+}
+</script>
+
+<script>
+{
+const DEF={
+ theme:'full',font:'barunpen',point:'#a26769',bg:'#fbf8f3',size:'m',effect:'none',galType:'grid',coverTitle:'Love\nWith\nYou',brideFirst:false,lateMark:'故',hideParents:false,accOpen:false,api:'',
+ order:['greeting','contact','calendar','gallery','location','notice','account','rsvp','guestbook','snap'],
+ groom:{name:'이도윤',en:'Doyun',rel:'장남',phone:'010-5550-1234',father:'이정호',fatherLate:false,fphone:'',mother:'박미경',motherLate:false,mphone:''},
+ bride:{name:'김서연',en:'Seoyeon',rel:'차녀',phone:'010-5550-5678',father:'김성훈',fatherLate:false,fphone:'',mother:'최윤희',motherLate:false,mphone:''},
+ greetTitle:'소중한 분들을 초대합니다',
+ greeting:'서로 다른 길을 걸어온 두 사람이\n이제 같은 곳을 바라보며 함께 걸어가려 합니다.\n\n저희의 첫걸음에\n따뜻한 마음으로 함께해 주세요.',
+ date:'2027-05-15',time:'12:00',
+ venue:{name:'더채플 웨딩홀',hall:'3층 그레이스홀',addr:'서울 강남구 테헤란로 123',tel:'02-555-0123'},
+ transport:[{k:'지하철',v:'2호선 역삼역 3번 출구 도보 5분'},{k:'버스',v:'역삼역 정류장 하차\n간선 146, 341 / 지선 3412'},{k:'주차',v:'건물 지하 주차장 2시간 무료'},{k:'셔틀',v:''}],
+ notices:[{k:'식사',v:'예식 후 2층 연회장에서 뷔페가 준비되어 있어요.\n천천히 머물다 가세요.'},{k:'주차',v:'지하 1~3층 주차장을 이용해 주세요.\n안내 데스크에서 주차 등록을 해 주세요.'},{k:'',v:''},{k:'',v:''}],
+ accIntro:'참석이 어려우신 분들을 위해\n계좌번호를 기재하였습니다.\n너그러운 마음으로 양해 부탁드립니다.',
+ accounts:{groom:[{rel:'신랑',name:'이도윤',bank:'국민',num:'123456-01-000000',kakao:''},{rel:'아버지',name:'',bank:'',num:'',kakao:''},{rel:'어머니',name:'',bank:'',num:'',kakao:''}],bride:[{rel:'신부',name:'김서연',bank:'신한',num:'110-000-000000',kakao:''},{rel:'아버지',name:'',bank:'',num:'',kakao:''},{rel:'어머니',name:'',bank:'',num:'',kakao:''}]},
+ rsvp:{intro:'축하의 마음으로 함께해 주시는 분들을\n더욱 귀하게 모실 수 있도록\n참석 여부를 미리 알려 주세요.',count:true,meal:true,memo:true},
+ snap:{url:'',text:'예식 당일의 순간을 두 사람에게 남겨 주세요.\n찍어 주신 사진은 오래도록 간직할게요.'},
+ ending:'함께해 주시는 모든 걸음이\n저희에게는 오래 남을 축복입니다.\n고맙습니다.',
+ share:{title:'',desc:''},
+ show:{greeting:true,contact:true,calendar:true,gallery:true,location:true,notice:true,account:true,rsvp:true,guestbook:true,snap:true},
+ photos:{cover:null,ending:null,share:null,gallery:[]}
+};
+const LABEL={greeting:'인사말',contact:'연락하기',calendar:'예식 일시 · D-day',gallery:'갤러리',location:'오시는 길',notice:'안내사항',account:'마음 전하실 곳',rsvp:'참석 의사',guestbook:'방명록',snap:'하객 스냅'};
+const merge=(a,b)=>{if(Array.isArray(a))return Array.isArray(b)?b.map((x,i)=>i<a.length?merge(a[i],x):x):a;if(a&&typeof a==='object'){const o={...a};if(b&&typeof b==='object')for(const k in b)o[k]=k in a?merge(a[k],b[k]):b[k];return o}return b===undefined||b===null&&a!==null?a:b};
+const load=j=>{const x=merge(DEF,j);x.order=[...new Set([...(j.order||[]),...DEF.order])].filter(k=>DEF.order.includes(k));return x};
+let d=JSON.parse(JSON.stringify(DEF));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>k.split('.').reduce((o,p)=>o==null?o:o[p],d);
+const set=(k,v)=>{const ps=k.split('.');let o=d;ps.slice(0,-1).forEach(p=>o=o[p]);o[ps.at(-1)]=v};
+
+const THEMES=[['full','사진 풀커버','사진 위 이름',20],['date','날짜 크게','26 12 12 스타일',140],['script','손글씨 타이틀','Wedding Day',300],['print','프린트 액자','흰 테두리 사진',35],['typo','타이포 헤드','큰 영문 제목',350],['band','미니멀','상단 이름 + 사진',90]];
+const FONTL=[['barunpen','나눔바른펜','NanumBarunpen'],['pretendard','Pretendard','Pretendard'],['gowundodum','고운돋움',"'Gowun Dodum'"],['gowunbatang','고운바탕',"'Gowun Batang'"],['myeongjo','나눔명조',"'Nanum Myeongjo'"],['notoserif','본명조',"'Noto Serif KR'"],['nanumpen','나눔손글씨 펜',"'Nanum Pen Script'"]];
+const POINTS=['#a26769','#b07d62','#8a9a7b','#6f7f99','#9c8aa5','#3f3a37'];
+const BGS=['#fbf8f3','#ffffff','#f6f1ea','#f3f4f0','#f4f1f4'];
+const GREETS=[['담백하게','서로 다른 길을 걸어온 두 사람이\n이제 같은 곳을 바라보며 함께 걸어가려 합니다.\n\n저희의 첫걸음에\n따뜻한 마음으로 함께해 주세요.'],['봄날처럼','따뜻한 봄날,\n저희 두 사람이 사랑의 결실을 맺으려 합니다.\n\n바쁘시더라도 오셔서\n새로운 출발을 축복해 주시면\n더없는 기쁨으로 간직하겠습니다.'],['조금 유쾌하게','연애는 끝났고, 이제 진짜 팀이 됩니다.\n\n오랫동안 응원해 주신 분들 앞에서\n함께하겠다는 약속을 하려 해요.\n오셔서 축하해 주세요!']];
+
+const F=(k,l,t='text',x='')=>{const v=get(k);if(t==='area')return `<label class="f">${l}<textarea id="f-${k}" data-k="${k}">${esc(v)}</textarea></label>`;if(t==='check')return `<label class="ck"><input type="checkbox" id="f-${k}" data-k="${k}" ${v?'checked':''}>${l}</label>`;if(t==='select')return `<label class="f">${l}<select id="f-${k}" data-k="${k}">${x.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;return `<label class="f">${l}<input id="f-${k}" type="${t}" data-k="${k}" value="${esc(v)}" ${x}></label>`};
+const SEG=(k,opts)=>`<div class="seg2" role="group">${opts.map(([v,l])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${get(k)===v}">${l}</button>`).join('')}</div>`;
+const grp=(id,t,sm,sec,body)=>`<details class="grp" data-g="${id}" data-sec="${sec}"><summary>${t}<small>${sm}</small></summary><div class="bd">${body}</div></details>`;
+const person=(s,t)=>`<p class="sub">${t}</p><div class="two">${F(s+'.name',t+' 이름')}${F(s+'.en','영문 이름')}</div><div class="two">${F(s+'.father','아버님 성함')}${F(s+'.mother','어머님 성함')}</div><div class="two">${F(s+'.fatherLate','아버님 고인','check')}${F(s+'.motherLate','어머님 고인','check')}</div>${F(s+'.rel','관계 표기 (장남, 차녀, 아들, 딸 등)')}`;
+const accs=s=>[0,1,2].map(i=>`<div class="three">${F(`accounts.${s}.${i}.rel`,'관계')}${F(`accounts.${s}.${i}.name`,'예금주')}${F(`accounts.${s}.${i}.bank`,'은행')}</div>${F(`accounts.${s}.${i}.num`,'계좌번호','text','inputmode="numeric"')}${F(`accounts.${s}.${i}.kakao`,'카카오페이 송금 링크 (선택)','url','placeholder="https://qr.kakaopay.com/..."')}`).join('<div style="height:4px"></div>');
+const thumbs=(arr,key)=>arr.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button data-rm="${key}" data-i="${i}" aria-label="사진 빼기">✕</button></div>`).join('');
+function kakao(){const img=d.photos.share||d.photos.cover||INV.ph('대표사진',20);const nm=d.brideFirst?[d.bride.name,d.groom.name]:[d.groom.name,d.bride.name];return `<div class="kk"><div class="ki" style="background-image:url(&quot;${esc(img)}&quot;)"><span>${esc(nm[0])} &amp; ${esc(nm[1])}</span></div><div class="kb"><b>${esc(INV.shareTitle(d))}</b><p>${esc(INV.shareDesc(d))}</p><small>청첩장 주소</small></div></div>`}
+
+function editor(){
+ const op=new Set([...document.querySelectorAll('.grp[open]')].map(g=>g.dataset.g));if(!document.querySelector('.grp'))op.add('design');
+ $('#ed').innerHTML=
+ grp('design','디자인','테마 · 글꼴 · 색','cover',`<p class="sub">메인 화면 테마</p><div class="ths">${THEMES.map(([id,n,s,h])=>`<button class="th" data-set="theme" data-v="${id}" aria-pressed="${d.theme===id}"><i>${mini(id,h)}</i><span>${n}<small>${s}</small></span></button>`).join('')}</div>${d.theme==='typo'?F('coverTitle','타이포 제목 (줄바꿈 가능)','area'):''}
+ <p class="sub">글꼴</p><div class="fts">${FONTL.map(([id,n,ff])=>`<button class="ft" data-set="font" data-v="${id}" aria-pressed="${d.font===id}" style="font-family:${ff}"><b>우리 결혼합니다</b><small>${n}</small></button>`).join('')}</div>
+ <p class="sub">글자 크기</p>${SEG('size',[['m','보통'],['l','크게']])}<p class="hint">부모님 세대 하객이 많으면 '크게'가 읽기 편해요.</p>
+ <p class="sub">포인트 색</p><div class="sw">${POINTS.map(c=>`<button data-set="point" data-v="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${d.point===c}"></button>`).join('')}<input type="color" id="f-point" data-k="point" value="${d.point}" aria-label="직접 고르기"></div>
+ <p class="sub">배경 색</p><div class="sw">${BGS.map(c=>`<button data-set="bg" data-v="${c}" style="background:${c}" aria-label="${c}" aria-pressed="${d.bg===c}"></button>`).join('')}<input type="color" id="f-bg" data-k="bg" value="${d.bg}" aria-label="직접 고르기"></div>
+ <p class="sub">배경 효과</p>${SEG('effect',[['none','없음'],['petal','꽃잎'],['snow','눈']])}`)
+ +grp('info','기본 정보','이름 · 혼주','greeting',`${person('groom','신랑')}${person('bride','신부')}<p class="sub">표시</p>${F('brideFirst','신부측을 먼저 표시','check')}${F('hideParents','인사말 아래 혼주 성함 숨기기','check')}${F('lateMark','고인 표기','select',['故','국화'])}`)
+ +grp('greet','인사말','','greeting',`${F('greetTitle','제목')}${F('greeting','내용','area')}<p class="hint">예시 문구로 바꾸기</p><div class="pre">${GREETS.map((g,i)=>`<button data-greet="${i}">${g[0]}</button>`).join('')}</div>`)
+ +grp('date','예식 일시','달력 · D-day 자동','calendar',`<div class="two">${F('date','예식일','date')}${F('time','시간','time','step="600"')}</div>`)
+ +grp('venue','예식 장소','오시는 길','location',`${F('venue.name','예식장 이름')}${F('venue.hall','층 · 홀')}${F('venue.addr','주소 (지도 버튼에 쓰여요)')}${F('venue.tel','예식장 전화번호','tel')}<p class="sub">교통 안내 (비워 두면 숨겨져요)</p>${d.transport.map((t,i)=>F(`transport.${i}.v`,t.k,'area')).join('')}`)
+ +grp('contact','연락처','전화 · 문자 버튼','contact',`<div class="two">${F('groom.phone','신랑','tel')}${F('bride.phone','신부','tel')}</div><div class="two">${F('groom.fphone','신랑 아버님','tel')}${F('bride.fphone','신부 아버님','tel')}</div><div class="two">${F('groom.mphone','신랑 어머님','tel')}${F('bride.mphone','신부 어머님','tel')}</div><p class="hint">번호를 비워 두면 이름만 보여요. 고인으로 표시한 분은 연락처에서 빠져요.</p>`)
+ +grp('photo','사진','4월에 넣기','gallery',`<p class="sub">대표사진</p>${d.photos.cover?`<div class="thumbs">${thumbs([d.photos.cover],'cover')}</div>`:''}<label class="up">대표사진 올리기 (세로 사진 추천)<input type="file" accept="image/*" data-up="cover"></label><p class="sub">갤러리 (${d.photos.gallery.length}/30)</p>${SEG('galType',[['grid','그리드'],['slide','슬라이드']])}<div class="thumbs">${thumbs(d.photos.gallery,'gallery')}</div><label class="up">갤러리 사진 여러 장 올리기<input type="file" accept="image/*" multiple data-up="gallery"></label><p class="sub">엔딩 사진</p>${d.photos.ending?`<div class="thumbs">${thumbs([d.photos.ending],'ending')}</div>`:''}<label class="up">엔딩 사진 올리기<input type="file" accept="image/*" data-up="ending"></label><p class="hint" id="up-st">사진이 없으면 임시 이미지로 보여요. 올리면 웹용 크기로 줄여서 저장돼요.</p>`)
+ +grp('acc','마음 전하실 곳','축의금 계좌','account',`${F('accIntro','안내 문구','area')}${F('accOpen','계좌를 처음부터 펼쳐 두기','check')}<p class="sub">신랑측</p>${accs('groom')}<p class="sub">신부측</p>${accs('bride')}<p class="hint">계좌번호를 비운 줄은 보이지 않아요.</p>`)
+ +grp('rsvp','참석 의사 (RSVP)','','rsvp',`${F('rsvp.intro','안내 문구','area')}<p class="hint">신랑측/신부측, 참석 여부, 성함은 항상 받아요.</p>${F('rsvp.count','인원 받기','check')}${F('rsvp.meal','식사 여부 받기','check')}${F('rsvp.memo','전하실 말 받기','check')}`)
+ +grp('notice','안내사항','식사 · 주차 · 셔틀 탭','notice',d.notices.map((n,i)=>`${F(`notices.${i}.k`,`탭 ${i+1} 이름`)}${F(`notices.${i}.v`,'내용','area')}`).join(''))
+ +grp('snap','하객 스냅 · 엔딩','','snap',`${F('snap.text','하객 스냅 안내 문구','area')}${F('snap.url','사진 업로드 링크 (구글드라이브 공유 폴더 등)','url','placeholder="https://..."')}${F('ending','마지막 인사','area')}`)
+ +grp('share','공유 썸네일','카톡 · 문자 링크 미리보기','cover',`<p class="hint">카카오톡에 링크를 보내면 이렇게 보여요.</p><div class="kkw" id="kk">${kakao()}</div>${F('share.title','제목 (비우면 자동)','text',`placeholder="${esc(`${d.groom.name} ♥ ${d.bride.name} 결혼합니다`)}"`)}${F('share.desc','설명 (비우면 날짜·장소)','text',`placeholder="${esc(INV.dateKo(d)+' '+INV.timeKo(d)+' '+d.venue.name)}"`)}<p class="sub">썸네일 사진</p>${d.photos.share?`<div class="thumbs">${thumbs([d.photos.share],'share')}</div>`:''}<label class="up">썸네일 사진 따로 올리기 (가로 사진 추천)<input type="file" accept="image/*" data-up="share"></label><p class="hint">따로 올리지 않으면 대표사진이 쓰여요. 카카오톡은 미리보기를 한동안 저장해 두기 때문에, 바꾼 내용은 배포 후 조금 지나서 반영될 수 있어요.</p>`)
+ +grp('order','섹션 순서 · 켜고 끄기','','',d.order.map((k,i)=>`<div class="ord"><label class="ck"><input type="checkbox" id="f-show.${k}" data-k="show.${k}" ${d.show[k]?'checked':''}>${LABEL[k]}</label><button class="ab" data-mv="${i}" data-dir="-1" aria-label="${LABEL[k]} 위로" ${i===0?'disabled':''}>↑</button><button class="ab" data-mv="${i}" data-dir="1" aria-label="${LABEL[k]} 아래로" ${i===d.order.length-1?'disabled':''}>↓</button></div>`).join('')+'<p class="hint">메인 화면은 맨 위, 엔딩은 맨 아래에 고정이에요. 축하 화환은 넣지 않았어요.</p>');
+ document.querySelectorAll('.grp').forEach(g=>{if(op.has(g.dataset.g))g.open=true});
+}
+function mini(id,h){const bg=`hsl(${h},25%,72%)`;const gr=`background:linear-gradient(160deg,${bg},hsl(${h+30},20%,52%))`;const ph=`<b style="position:absolute;inset:0;${gr}"></b>`;const t=(s,css)=>`<em style="position:absolute;left:0;right:0;font-style:normal;text-align:center;color:#fff;${css}">${s}</em>`;
+ if(id==='full')return ph+t('A &amp; B','bottom:10px;font-size:12px');
+ if(id==='date')return ph+t('26 12 12',"top:30px;font:20px 'Cormorant Garamond',serif");
+ if(id==='script')return ph+t('Wedding Day',"bottom:12px;font:18px 'Great Vibes',cursive");
+ if(id==='print')return `<b style="position:absolute;inset:0;background:#f6f1ea"></b><b style="position:absolute;left:14px;right:14px;top:8px;bottom:22px;${gr};outline:3px solid #fff"></b>`+t('A &amp; B',"bottom:4px;color:#555;font:10px 'Cormorant Garamond',serif;text-align:left;padding-left:14px");
+ if(id==='typo')return `<b style="position:absolute;inset:0;background:#fbf8f3"></b>`+t('Love With',"top:6px;color:#a26769;font:15px 'Cormorant Garamond',serif")+`<b style="position:absolute;left:18px;right:18px;top:30px;bottom:0;${gr}"></b>`;
+ return `<b style="position:absolute;inset:0;background:#fbf8f3"></b>`+t('A 그리고 B','top:5px;color:#555;font-size:9px')+`<b style="position:absolute;left:0;right:0;top:22px;bottom:0;${gr}"></b>`}
+
+const sc=$('#sc'),inv=$('#inv');
+let M=null,rt=0;
+function preview(){inv.style.setProperty('--fxh',sc.clientHeight+'px');if(M)M.update(d);else M=INV.mountInv(inv,d,{scroller:sc})}
+function later(){clearTimeout(rt);rt=setTimeout(preview,120)}
+new ResizeObserver(()=>inv.style.setProperty('--fxh',sc.clientHeight+'px')).observe(sc);
+
+/* saving */
+let be=null,ready=false,svT=0,dirty=false;
+const SITE=window.SITE_API||'';
+const stEl=$('#st');
+function save(){dirty=true;stEl.textContent='저장 대기…';clearTimeout(svT);svT=setTimeout(flush,1200)}
+async function flush(){if(!ready)return;const json=JSON.stringify(d);try{localStorage.setItem('wed-draft',json)}catch(e){}
+ if(!be){stEl.textContent=SITE?'비밀번호를 입력해야 저장돼요':'이 브라우저에만 임시 저장됨';dirty=false;return}
+ try{await be.save(json);dirty=false;stEl.textContent='저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}catch(e){stEl.textContent='저장 실패 · 잠시 후 다시 시도해 주세요'}}
+function changed(re){if(re)editor();const k=$('#kk');if(k)k.innerHTML=kakao();later();save()}
+
+const ed=$('#ed');
+ed.addEventListener('input',e=>{const el=e.target;if(!el.dataset.k)return;set(el.dataset.k,el.type==='checkbox'?el.checked:el.value);changed(false)});
+ed.addEventListener('change',e=>{const el=e.target;if(el.dataset.k==='point'||el.dataset.k==='bg')changed(true);if(el.dataset.up)upload(el)});
+ed.addEventListener('toggle',e=>{const g=e.target;if(g.open&&g.dataset&&g.dataset.sec&&M)M.go(g.dataset.sec)},true);
+ed.addEventListener('focusin',e=>{const g=e.target.closest('.grp');if(g&&g.dataset.sec&&M&&e.target.dataset.k){const k=e.target.dataset.k;M.go(k.startsWith('share')||k==='coverTitle'?'cover':k==='ending'?'ending':g.dataset.sec)}});
+ed.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.set){set(b.dataset.set,b.dataset.v);changed(true);if(b.dataset.set==='galType')M.go('gallery')}
+ else if(b.dataset.greet){d.greeting=GREETS[b.dataset.greet][1];changed(true)}
+ else if(b.dataset.mv){const i=+b.dataset.mv,j=i+ +b.dataset.dir;[d.order[i],d.order[j]]=[d.order[j],d.order[i]];changed(true)}
+ else if(b.dataset.rm){const k=b.dataset.rm;if(k==='gallery')d.photos.gallery.splice(+b.dataset.i,1);else d.photos[k]=null;changed(true)}
+});
+
+async function shrink(file,max){const img=await createImageBitmap(file);const r=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(res=>c.toBlob(res,'image/jpeg',.86))}
+async function upload(el){const files=[...el.files],k=el.dataset.up,s=$('#up-st')||{};if(!be||!be.upload){alertUp('사진을 올리려면 먼저 편집 권한이 필요해요.');return}
+ for(const [i,f] of files.entries()){if(k==='gallery'&&d.photos.gallery.length>=30)break;alertUp(`올리는 중… ${i+1}/${files.length}`);try{const blob=await shrink(f,k==='gallery'?1800:2000);const url=await be.upload(blob);if(k==='gallery')d.photos.gallery.push(url);else d.photos[k]=url;changed(false)}catch(e){alertUp('사진 한 장을 올리지 못했어요: '+(e&&e.message||'알 수 없는 오류'));await new Promise(r=>setTimeout(r,1500))}}
+ changed(true)}
+function alertUp(m){stEl.textContent=m}
+
+/* mobile tabs */
+const mv=v=>{$('#main').dataset.v=v;$('#m-ed').setAttribute('aria-pressed',v==='ed');$('#m-pv').setAttribute('aria-pressed',v==='pv');if(v==='pv')preview()};
+$('#m-ed').onclick=()=>mv('ed');$('#m-pv').onclick=()=>mv('pv');
+
+/* boot */
+try{const l=localStorage.getItem('wed-draft');if(l)d=load(JSON.parse(l))}catch(e){}
+editor();preview();stEl.textContent='이 브라우저에만 임시 저장됨';ready=true;
+window.addEventListener('beforeunload',()=>{if(dirty)flush()});
+/* site mode: 청첩장 사이트의 편집 화면 (구글 시트에 저장) */
+async function api(x){const r=await fetch(SITE,{method:'POST',body:JSON.stringify(x)});const j=await r.json();if(!j.ok)throw new Error(j.error||'fail');return j}
+const b64=blob=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(blob)});
+async function siteBoot(){
+ $('#vl').hidden=false;
+ let hasPw=true;
+ try{const j=await fetch(SITE+'?type=config').then(r=>r.json());hasPw=j.hasPw;if(j.config&&!dirty){d=load(j.config);editor();preview()}stEl.textContent=j.config?'저장된 내용을 불러왔어요':'아직 저장된 내용이 없어요'}catch(e){stEl.textContent='불러오기 실패 · 새로고침해 주세요'}
+ const use=pw=>{be={save:json=>api({type:'save',pw,config:JSON.parse(json)}),upload:async blob=>(await api({type:'photo',pw,mime:'image/jpeg',name:'photo.jpg',data:await b64(blob)})).url}};
+ let saved='';try{saved=localStorage.getItem('wed-pw')||''}catch(e){}
+ if(saved&&hasPw){try{await api({type:'auth',pw:saved});use(saved);return}catch(e){}}
+ const L=$('#lock');L.hidden=false;
+ if(!hasPw){$('#lock-t').textContent='편집 비밀번호 정하기';$('#lock-h').textContent='처음이에요. 앞으로 편집할 때 쓸 비밀번호를 정해 주세요 (4자 이상).';$('#lock-c2').hidden=false;$('#lock-pw').autocomplete='new-password'}
+ $('#lock-pw').focus();
+ $('#lock-f').onsubmit=async e=>{e.preventDefault();const pw=$('#lock-pw').value,er=$('#lock-e');er.textContent='';
+  if(!hasPw&&pw!==$('#lock-pw2').value){er.textContent='두 비밀번호가 달라요.';return}
+  try{await api({type:'auth',pw});use(pw);if($('#lock-rem').checked){try{localStorage.setItem('wed-pw',pw)}catch(x){}}L.hidden=true;stEl.textContent='편집할 수 있어요 · 입력하면 자동 저장돼요';if(!hasPw)save()}
+  catch(x){er.textContent=hasPw?'비밀번호가 맞지 않아요.':'비밀번호를 정하지 못했어요. 다시 시도해 주세요.'}};
+}
+(async()=>{
+ if(SITE)return siteBoot();
+ const cl=window.claude;if(!cl||!cl.use)return;
+ let assets=null,db=null;
+ cl.use('assets').then(a=>{assets=a}).catch(()=>{});
+ const to=setTimeout(()=>{if(!db)stEl.textContent='이 브라우저에만 임시 저장됨'},10000);
+ try{db=await cl.use('db')}catch(e){db=null}
+ if(!db){clearTimeout(to);return}
+ be={save:json=>db.doc('config/main').set({json,at:Date.now()}),get upload(){return assets?async blob=>(await assets.upload(blob)).url:null}};
+ try{const snap=await db.doc('config/main').get();clearTimeout(to);
+  if(snap.exists&&snap.data().json){if(!dirty){d=load(JSON.parse(snap.data().json));editor();preview()}stEl.textContent='저장된 내용을 불러왔어요'}
+  else stEl.textContent='입력하면 자동 저장돼요';
+ }catch(e){clearTimeout(to);stEl.textContent='불러오기 실패 · 새로고침해 주세요'}
+})();
+}
+</script>
+
+</html>
