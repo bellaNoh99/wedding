@@ -61,7 +61,7 @@ const html = `<!doctype html>
 <div class="wrap"><div class="inv" id="inv"></div></div>
 <script id="data" type="application/json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>
 <script>${js}</script>
-<script>(function(){var D=JSON.parse(document.getElementById('data').textContent);var M=INV.mountInv(document.getElementById('inv'),D,{live:true});if(!D.api)return;fetch(D.api+'?type=config').then(function(r){return r.json()}).then(function(j){if(j&&j.config){var c=j.config;c.api=D.api;M.update(c)}}).catch(function(){});})();</script>
+<script>(function(){var D=JSON.parse(document.getElementById('data').textContent),W=document.querySelector('.wrap'),done=false;function go(c){if(done)return;done=true;INV.mountInv(document.getElementById('inv'),c,{live:true});W.style.visibility='';}if(!D.api)return go(D);W.style.visibility='hidden';setTimeout(function(){go(D)},4000);fetch(D.api+'?type=config').then(function(r){return r.json()}).then(function(j){if(j&&j.config){var c=j.config;c.api=D.api;document.title=c.share&&c.share.title||(c.groom.name+' \u2665 '+c.bride.name+' \uACB0\uD63C\uD569\uB2C8\uB2E4');go(c)}else go(D)}).catch(function(){go(D)});})();</script>
 </body>
 </html>
 `;
